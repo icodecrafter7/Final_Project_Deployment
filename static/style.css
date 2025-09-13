@@ -1,0 +1,129 @@
+/* General body styling */
+body {
+    font-family: "Montserrat", sans-serif;
+    /* background: linear-gradient(to right,rgb(80, 176, 207),rgb(19, 87, 142)); */
+    margin: 10px;
+    padding: 10px;
+}
+
+/* Form containers */
+.form-container {
+    background: #bce4ed;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(73, 84, 239, 0.15);
+    border-radius: 20%;
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #623939;
+}
+
+/* Inputs */
+input[type=text], input[type=password], input[type=email] {
+    width: 100%;
+    padding: 12px 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #e4f3f3;
+    transition: 0.3s;
+}
+
+input[type=text]:focus, input[type=password]:focus, input[type=email]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #000000;
+    border: none;
+    color: rgb(247, 216, 216);
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #6a93bd;
+}
+
+/* Error messages */
+.error {
+    color: red;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Dashboard & Navigation */
+nav {
+    background-color:#73becf;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: rgb(247, 238, 238);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #dcf487;
+}
+
+/* Tables */
+table {
+    width: 90%;
+    color: black;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: rgb(54, 209, 236);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(255, 230, 230, 0.1);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background-color: #59ccdc;
+    color: rgb(178, 229, 243);
+}
+
+table tr:nth-child(even) {
+    background-color: #25a8ee;
+}
+
+table tr:hover {
+    background-color: #aac8e5;
+}
+
+/* Headings */
+h2 {
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Links */
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}

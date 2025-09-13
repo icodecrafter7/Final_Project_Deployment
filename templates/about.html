@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    /* Background with image + blur overlay */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:  linear-gradient(135deg, #96d6d5, #46808a);;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.1);
+      backdrop-filter: blur(1px);
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #73becf;
+      color: white;
+      border-bottom: 2px solid cyan;
+      box-shadow: 0 0 20px rgb(49, 139, 139);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      text-shadow: 0 0 10px cyan;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: cyan;
+      text-shadow: 0 0 10px cyan;
+    }
+
+    /* Center box (Glassmorphism) */
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: rgba(151, 219, 235, 0.15);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid cyan;
+      box-shadow: 0 0 25px cyan;
+      backdrop-filter: blur(10px);
+      color: white;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      text-decoration: underline;
+      font-size: 26px;
+      color: cyan;
+      text-shadow: 0 0 15px cyan;
+    }
+
+    /* Alternating sections */
+    .section {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .section img {
+      width: 300px;
+      height: 250px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(0,255,255,0.6);
+      transition: transform 0.3s;
+    }
+    .section img:hover {
+      transform: scale(1.05);
+    }
+    .section .text {
+      flex: 1;
+      padding: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .section.left .text {
+      order: 1;
+      text-align: left;
+    }
+    .section.left img {
+      order: 2;
+      margin-left: 20px;
+    }
+    .section.right img {
+      order: 1;
+      margin-right: 20px;
+    }
+    .section.right .text {
+      order: 2;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SRMCEM</h1>
+    <nav>
+      <a href="/dashboard">Home</a>
+      <a href="/contact">Contact</a>
+      <a href="/students">Student Details</a>
+      <a href="/create_student">Create Student</a>
+      <a href="/about">About SRMCEM</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Welcome {{ user }}</h2>
+
+    <!-- Section 1 -->
+    <div class="section left">
+      <div class="text">
+        <p>College life is a significant phase in every student’s journey. It is the time when we gain knowledge, develop new skills, and prepare ourselves for future challenges.</p>
+        <p>I am fortunate to study at SRMCEM College, one of the most prestigious institutions in India. Known for its academic excellence and holistic approach to education, SRMCEM has been a stepping stone for thousands of students.</p>
+        <p>SRMCEM College was established in 2000 and has a rich history of producing well-rounded individuals. It offers a wide range of undergraduate and postgraduate programs.</p>
+      </div>
+      <img src="/static/srm.jpeg" alt="College">
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section right">
+      <img src="/static/srm2.jpeg" alt="Campus">
+      <div class="text">
+        <p>One of the best features of SRMCEM College is its beautiful campus, which spans over 99 acres, blending modern infrastructure with lush greenery.</p>
+        <p>The college has well-equipped classrooms, advanced labs, a huge library, and excellent sports facilities.</p>
+        <p>SRMCEM emphasizes extracurricular growth too—clubs, societies, and cultural fests give students ample opportunities to showcase their talents.</p>
+      </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section left">
+      <div class="text">
+        <p>The college is deeply committed to social service with outreach programs focusing on underprivileged communities.</p>
+        <p>Students actively participate in health camps, awareness campaigns, and teaching underprivileged children.</p>
+        <p>Alongside academics and service, SRMCEM emphasizes sports and fitness, with facilities for cricket, football, basketball, and athletics.</p>
+      </div>
+      <img src="/static/srm3.jpeg" alt="Students">
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    /* Body with gradient background */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: #222;
+      background: linear-gradient(135deg, #96d6d5, #46808a);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: inherit;
+      filter: blur(12px) brightness(0.9);
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #73becf;
+      color: #fff;
+      padding: 18px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      border-radius: 0 0 15px 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Flex container to keep h1 left and nav right */
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      background-color: #222;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #fff;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 5px #fff;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Content Box */
+    .content-box {
+      max-width: 1150px;
+      margin: 50px auto;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(112, 231, 233, 0.2));
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(15px);
+      padding: 50px;
+      color: #54a1a2;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+      background: linear-gradient(90deg, #ffffff, #fbfbfb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Section Layout */
+    .section {
+      display: flex;
+      align-items: center;
+      margin: 50px 0;
+      gap: 30px;
+      padding: 25px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #b1c1d6, #c2e9fb);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .section:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    .section img {
+      width: 330px;
+      height: 330px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .section img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    }
+
+    .section .text {
+      flex: 1;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #222;
+      text-align: justify;
+    }
+
+    .reverse {
+      flex-direction: row-reverse;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <h1>SRMCEM</h1>
+      <nav>
+        <a href="/dashboard">Home</a>
+        <a href="/contact">Contact</a>
+        <a href="/students">Student Details</a>
+        <a href="/create_student">Create Student</a>
+        <a href="/about">About SRMCEM</a>
+        <a href="/logout">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content-box">
+    <h2>Welcome, {{ user }}</h2>
+
+    <!-- Section 1 -->
+    <div class="section">
+      <div class="text">
+        <p>College life is a significant phase in every student’s journey. It is the time when we gain knowledge, develop new skills, and prepare ourselves for future challenges. I am fortunate to study at SRMCEM College, one of the most prestigious institutions in India.</p>
+        <p>SRMCEM College was established in 2000 and has a rich history of producing well-rounded individuals. It offers a wide range of undergraduate and postgraduate programs. The faculty here is highly experienced and dedicated.</p>
+      </div>
+      <img src="/static/srm6.jpeg" alt="Campus">
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section reverse">
+      <div class="text">
+        <p>One of the best features of SRMCEM College is its beautiful campus, which spans over 99 acres. The campus is a blend of modern infrastructure and lush greenery, providing a peaceful and inspiring environment for learning.</p>
+        <p>The college has well-equipped classrooms, advanced labs, a large library, and excellent sports facilities.</p>
+      </div>
+      <img src="static/srm5.jpeg" alt="Campus">
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section">
+      <div class="text">
+        <p>SRMCEM emphasizes not only academic growth but also extracurricular development. Numerous clubs and societies provide students with opportunities to showcase their talents.</p>
+        <p>Every year, the college organizes events like SRMCEM Fest, which attracts students nationwide, helping us build confidence, teamwork, and leadership skills.</p>
+      </div>
+      <img src="/static/srm2.jpeg" alt="Events">
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section reverse">
+      <div class="text">
+        <p>The college is also committed to social service through SRMCEM Extension Services (LES), focusing on welfare of underprivileged communities. Students actively participate in teaching, health camps, and awareness campaigns.</p>
+        <p>Sports and physical fitness are equally emphasized. The sports complex includes facilities for cricket, basketball, football, and athletics.</p>
+      </div>
+      <img src="/static/srm3.jpeg" alt="Sports">
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section">
+      <div class="text">
+        <p>One of the most memorable aspects of college life is the bond we form with peers and teachers. The sense of community is strong, with supportive faculty and lifelong friendships.</p>
+        <p>The placement cell collaborates with leading companies like TCS, Infosys, and Wipro, ensuring excellent career opportunities.</p>
+      </div>
+      <img src="/static/srm4.jpeg" alt="Students">
+    </div>
+
+    <!-- Section 6 -->
+    <div class="section reverse">
+      <div class="text">
+        <p>In conclusion, SRMCEM College nurtures academic excellence, personal growth, and social responsibility. I am proud to be a part of this prestigious institution.</p>
+        <p>The knowledge and values I gain here will guide me throughout life, and the memories will always hold a special place in my heart.</p>
+      </div>
+      <img src="/static/srm5.jpeg" alt="Graduation">
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0d4958, #6dd5ed);
+    }
+    .c1 {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 15px 15px 20px 20px rgba(0.4,0.4,0.4,0.4);
+      text-align: center;
+      width: 350px;
+      animation: fadeIn 1s ease;
+    }
+    .c1 h2 {
+      margin-bottom: 25px;
+      color: #fff;
+      font-size: 26px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(255,255,255,0.6);
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    input:focus {
+      background: #fff;
+      box-shadow: 0 0 8px #2193b0;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    button:hover {
+      background: linear-gradient(90deg, #0072ff, #00c6ff);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="c1">
+    <h2>Add New Student</h2>
+    <form method="POST">
+      <input type="text" name="username" placeholder="Username" required><br>
+      <input type="password" name="password" placeholder="Password" required><br>
+      <input type="email" name="email" placeholder="Email" required><br>
+      <button type="submit">Create</button>
+    </form>
+  </div>
+</body>
+</html>

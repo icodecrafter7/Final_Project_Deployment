@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+  
+  /* Full page background with blur */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("static/image1.jpeg") no-repeat center center/cover;
+  }
+
+  /* Create a blur effect behind everything */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    filter: blur(8px);
+    z-index: -1;
+  }
+
+  /* Transparent login box with neon border */
+  .form-container {
+    background: rgba(255, 255, 255, 0.1); /* transparent glass look */
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #000;
+    box-shadow: 0 0 15px #000, 0 0 30px #000;
+    backdrop-filter: blur(10px); /* glassy effect */
+    text-align: center;
+    color: white;
+    width: 300px;
+  }
+
+  .form-container h2 {
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 0 10px #000;
+  }
+
+  .form-container input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+  }
+
+  .form-container button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #000;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #000, 0 0 20px #000 inset;
+    transition: 0.3s;
+  }
+
+  .form-container button:hover {
+    background: #222;
+    box-shadow: 0 0 20px #000, 0 0 40px #000 inset;
+  }
+
+  .form-container a {
+    color: cyan;
+    text-decoration: none;
+  }
+
+  .form-container a:hover {
+    text-shadow: 0 0 10px cyan;
+  }
+</style>
+
+  </style>
+</head>
+<body>
+  
+  <div class="form-container">
+    <h2>Login</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="POST">
+      <input type="text" name="username" placeholder="Username" required><br>
+      <input type="password" name="password" placeholder="Password" required><br>
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="/signup">Sign up</a></p>
+  </div>
+</body>
+</html>
